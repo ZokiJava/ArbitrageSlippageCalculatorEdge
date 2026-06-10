@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "跨交易所滑点与差价转换计算器",
+  "version": "1.0",
+  "description": "一个用于计算跨交易所资产滑点、差价、预期净利润及ROI的简易本地工具。",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "default_locale": "zh_CN"
+}

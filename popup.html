@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>跨交易所滑点与差价转换计算器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <button class="theme-toggle" id="themeToggle">
+            🌗 切换
+        </button>
+
+        <h2>跨交易所滑点与差价转换计算器</h2>
+
+        <div class="section-title">请自行输入参数</div>
+        <div class="input-grid">
+            <div class="input-group">
+                <label for="priceA">交易所 A 价格 (SafeTrade)</label>
+                <input type="number" id="priceA" placeholder="例如: 100" step="any" value="42.89">
+            </div>
+            <div class="input-group">
+                <label for="priceB">交易所 B 价格 (Gate/Okx)</label>
+                <input type="number" id="priceB" placeholder="例如: 101.5" step="any" value="42.69">
+            </div>
+            <div class="input-group full-width">
+                <label for="amountA">在交易所 A 购买的金额(USDT)</label>
+                <input type="number" id="amountA" placeholder="输入本金，例如: 10 USDT" step="any" value="10">
+            </div>
+        </div>
+
+        <div class="section-title">计算结果</div>
+        <div class="result-panel">
+            <div class="result-row">
+                <span class="result-label">绝对差价：</span>
+                <span class="result-value" id="outDiff">0.0000</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">滑点百分比：</span>
+                <span class="result-value" id="outSlippage">0.00%</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">可购得资产数量：</span>
+                <span class="result-value" id="outQuantity">0.0000</span>
+            </div>
+            <div class="result-row highlight">
+                <span class="result-label">交易所 B 等值金额(USDT)：</span>
+                <span class="result-value" id="outAmountB">0.0000</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">预期净利润(USDT)：</span>
+                <span class="result-value" id="outProfit">0.0000</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">预计收益率 (ROI)：</span>
+                <span class="result-value" id="outRoi">0.00%</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <strong>计算公式说明：</strong><br>
+            数量 = 金额A ÷ 价格A | 金额B = 数量 × 价格B <br>
+            利润 = 金额B - 金额A | 滑点 = (|价格A - 价格B| ÷ 价格A) × 100%<br>
+            <span style="color: #0a6b03;">* 提示：实际操作中请自行扣除两端交易手续费及链上转账(Gas)费。</span>
+            <br>
+            <span style="color: #bc6303;">* 社区群：276293617 作者QQ 2420036409</span>
+            <br>
+            <span class="support-link">支持链接
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 8px;">
+                    <a href="https://www.oqmmpieralz.com/join/43513365" target="_blank" class="crypto-btn">
+                        欧易OKX
+                    </a>
+                    <a href="https://www.gatewebsite.net/zh/referral/registry?ref=AVBAAVFZ&ref_type=103&page=superRebate" target="_blank" class="crypto-btn">
+                        芝麻开门Gate
+                    </a>
+                </div>
+                *享受30%手续费折扣*
+            </span>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
